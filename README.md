@@ -1,265 +1,237 @@
-HR Lifecycle Module V1
+# HR Lifecycle Module
 
-Overview
+> README rewritten 2 Dec 2026 to match the code on `main` (last commit `5442dc6`,
+> 2 Sep 2026). The previous README was last edited 15 Jun 2026 and described the
+> module as Supabase-"planned", with several shipped features still listed as
+> "Not Included in V1".
 
-The HR Lifecycle Module V1 is a React-based frontend module designed to manage the intern HR lifecycle from probation submission to active intern status and signed offer verification.
+## Overview
 
-The module is designed to work with a Supabase backend and later integrate with the company-wide master database and official repository structure.
+React 19 + Vite + Supabase application that manages the intern HR lifecycle,
+from public probation submission through HR probation review, offer approval
+and MID generation, offer letter, active intern status, and signed-offer
+submission and verification — plus leave, performance, pods, exit, and
+certificate / LOR.
 
-The system focuses on structured HR workflow management, status tracking, role-based access planning, offer letter handling, MID generation, signed offer tracking, and audit-ready activity logging.
+The backend is live Supabase, not planned: `src/services/supabaseClient.js`
+creates the client from `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`. The
+schema lives in `supabase/migrations` (136 migration files) plus
+`supabase/schema.sql`, and there are 8 Edge Functions in `supabase/functions`.
 
----
+## What is shipped
 
-Project Purpose
+Verified against `src/App.jsx` (30 routes) and the `src/pages` tree (28 page
+components). All of the following exist as pages/routes, not plans:
 
-The purpose of this module is to provide a clear and structured workflow for managing intern lifecycle operations.
+- **Auth** — HR login, forgot / reset / set password; protected HR, candidate,
+  lead-review, performance and pod-management routes.
+- **Probation** — public candidate probation form, probation review (approve /
+  reject / extend), reconsideration through a new attempt, HR review queue.
+- **Offers & MID** — offer approval, MID generation, offer-letter tracking,
+  active interns, signed-offer upload and verification.
+- **Leave** — leave dashboard and leave application (balances and requests
+  secured — migrations `20260824` / `20260825`).
+- **Performance** — performance dashboard, daily performance marking, HR
+  review, lead reviews (pod- and tech-lead-scoped).
+- **Pods** — pod management and membership.
+- **Exit** — exit evaluation, exit analytics, exit feedback, clearance and
+  documents.
+- **Certificate & LOR** — certificate / LOR module (access-gated), issued
+  documents, certificate verification identity.
+- **Candidate portal** — candidate portal, candidate exit form.
+- **Internship extension** — extension requests and approval.
+- **Activity log** — timeline of important actions and status changes.
 
-The module covers:
-
-- Candidate probation form submission
-- Probation tracking and HR review
-- Probation approval, rejection, extension, and reconsideration
-- Offer Letter Process
-- MID generation
-- Offer letter tracking
-- Active intern creation
-- Signed offer submission
-- Signed offer verification or rejection
-- Activity log and notification tracking
-- Future integration with master users, roles, teams, departments, and projects
-
----
-
-Core Workflow
+## Core workflow
 
 Candidate Probation Form
-↓
-Candidate Record Created
-↓
-Probation Attempt Created
-↓
-Probation Started
-↓
-HR Review
-↓
-Probation Passed / Rejected / Extended
-↓
-Offer Letter Approved
-↓
-MID Generation
-↓
-Offer Letter PDF Generation
-↓
-Offer Email Sent
-↓
-Active Intern Created
-↓
-Signed Offer Submitted
-↓
-HR Verification / Rejection
+↓ Candidate Record Created
+↓ Probation Attempt Created
+↓ Probation Started
+↓ HR Review
+↓ Probation Passed / Rejected / Extended
+↓ Offer Letter Approved
+↓ MID Generation
+↓ Offer Letter PDF Generation
+↓ Offer Email Sent
+↓ Active Intern Created
+↓ Signed Offer Submitted
+↓ HR Verification / Rejection
 
----
+## Tech stack
 
-Tech Stack
+- React 19.2, React DOM 19.2, `react-router-dom` 7, `@supabase/supabase-js` 2,
+  `lucide-react`
+- Vite 8, ESLint 10, JavaScript (no TypeScript)
+- Scripts: `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`
+- No test suite and no CI workflow in this repo (checked 2 Dec 2026).
 
-- React
-- Vite
-- JavaScript
-- Supabase-ready frontend structure
-- Supabase planned for backend, database, authentication, and storage integration
-- Google Drive planned for offer letter and signed offer file storage in V1
-- Apps Script / n8n / Supabase Edge Functions can be used later for automation
+## Folder structure
 
----
-
-V1 Scope
-
-Included in V1
-
-- Public candidate probation form
-- HR login structure
-- HR dashboard
-- Probation review flow
-- Probation approve, reject, and extend actions
-- Reconsideration attempt planning
-- Offer letter approval flow
-- MID generation logic
-- Offer letter tracking
-- Active intern list
-- Signed offer submission tracking
-- Signed offer verification and rejection
-- Email/phone mismatch warning logic
-- Activity log planning
-- Dummy data workflow testing
-- Supabase-ready table planning
-- Integration planning with master database
-
-Not Included in Immediate V1
-
-- Leave management
-- Performance tracking
-- Certificate generation
-- LOR generation
-- Awards
-- Full Team Lead dashboard
-- Full Candidate dashboard
-- Complete Supabase Row Level Security implementation
-- Production-level PDF/email automation
-
-These features are considered future extensions after the core HR lifecycle flow is stable.
-
----
-
-Folder Structure
-
-hr-lifecycle-module-v1/
-├── docs/
-│   ├── workflow.md
-│   ├── status-values.md
-│   ├── table-plan.md
-│   ├── dummy-data-plan.md
-│   ├── automation-points.md
-│   └── integration-notes.md
-│
+```text
+hr-lifecycle-hosted/
+├── docs/                  # workflow, status, table, automation, integration docs
 ├── public/
-│
 ├── src/
 │   ├── assets/
-│   ├── components/
-│   ├── data/
-│   ├── pages/
-│   ├── services/
-│   ├── utils/
-│   ├── App.jsx
+│   ├── components/        # reusable UI + route guards (ProtectedRoute, ...)
+│   ├── constants/         # exit form options, role options
+│   ├── context/           # auth context
+│   ├── data/              # empty — contains only .gitkeep (see Data section)
+│   ├── pages/             # 28 page components
+│   ├── services/          # 36 service modules incl. supabaseClient.js
+│   ├── utils/             # MID generation, status rules, date/validation helpers
+│   ├── App.jsx            # 30 routes
 │   ├── App.css
+│   ├── index.css
 │   └── main.jsx
-│
+├── supabase/
+│   ├── config.toml        # project_id "hr-lifecycle-module-v1" (local config)
+│   ├── functions/         # 8 Edge Functions
+│   ├── migrations/        # 136 migration files
+│   └── schema.sql
+├── .env.example
 ├── package.json
-├── package-lock.json
-├── README.md
-└── .gitignore
+├── vercel.json            # SPA rewrite only (see Deployment)
+└── README.md
+```
 
----
+## Pages and routes
 
-Repository Structure Explanation
+| Route | Page |
+|---|---|
+| `/login`, `/forgot-password`, `/reset-password`, `/set-password` | HRLogin, ForgotPassword, ResetPassword, SetPassword |
+| `/candidate-form` | CandidateProbationForm (public) |
+| `/portal`, `/candidate-exit-form` | CandidatePortal, CandidateExitForm |
+| `/lead-reviews`, `/lead-reviews/:candidateCycleId` | LeadReviews, LeadReviewDetail |
+| `/pod-management` | PodManagement |
+| `/performance-dashboard`, `/performance-dashboard/:candidateCycleId/daily` | PerformanceDashboard, DailyPerformanceMarking |
+| `/` | HRDashboard |
+| `/probation-review` | ProbationReview |
+| `/hr-exit-evaluations`, `/hr-exit-evaluation`, `/hr-exit-evaluation/:exitCaseId` | HRExitEvaluation |
+| `/exit-analytics` | ExitAnalytics |
+| `/offer-approval` | OfferApproval |
+| `/active-interns` | ActiveInterns |
+| `/signed-offer-upload` | SignedOfferUpload |
+| `/signed-offer-verification` | SignedOfferVerification |
+| `/activity-log` | ActivityLog |
+| `/leave-dashboard`, `/leave-application` | LeaveDashboard, LeaveApplication |
+| `/performance/hr-review`, `/performance/hr-review/:candidateCycleId` | HrReviewQueue, HrReviewDetail |
+| `/certificate-lor` | CertificateLor |
+| `/internship-extension` | InternshipExtension |
+| `*` | redirects to `/login` |
 
-"docs/"
+## Services
 
-Contains all planning, workflow, table, status, dummy data, automation, and integration documentation for the HR Lifecycle Module.
+36 service modules in `src/services/`, one per area (for example
+`probationReviewService.js`, `offerLetterProcessService.js`,
+`leaveDashboardService.js`, `performanceDashboardService.js`,
+`podManagementService.js`, `certificateLorService.js`, `exitService.js`,
+`candidatePortalService.js`). Pages read Supabase views, tables and secure
+RPCs through these services — for example `ProbationReview` reads the
+`probation_review_view` through `probationReviewService.js`.
 
-"public/"
+## Data, security and verification
 
-Contains public static assets that can be served directly by the frontend.
+- **The app reads live Supabase.** There is no dummy or mock data in `src/`:
+  `src/data/` contains only `.gitkeep`. Verification is done against live
+  Supabase, not fixtures.
+- `docs/dummy-data-plan.md` is a planning document (test-case tables) only.
+  It is not code and nothing in `src/` reads it.
+- **Access control** (verified in the migrations named below — this is
+  evidence for the tables those migrations name, not a claim that every table
+  has RLS; a full per-table RLS audit has not been done):
+  - `20260816_create_auth_rls_helpers.sql` — security-definer helpers
+    `current_app_user_id()` / `current_user_has_role()`, intended for RLS
+    policy expressions.
+  - `20260826_secure_core_lifecycle_tables.sql` — enables RLS and creates
+    policies on core lifecycle tables; public candidate submission goes
+    through one atomic security-definer RPC.
+  - `20260820_harden_lifecycle_view_security.sql` — lifecycle views set to
+    `security_invoker = true`; anonymous access revoked, authenticated users
+    get read-only select.
+  - `20260916200500_lock_down_exit_tables.sql` — enables RLS on the 6 exit
+    tables and revokes all privileges from public / anon / authenticated
+    (access via secure RPCs).
+  - Related hardening: `20260821`–`20260826` (offer letters, extensions,
+    signed offers, leave), `20260907`–`20260913` (performance / lead-review
+    RPCs), `20260916215000` (certificate / LOR restricted to site-connect
+    lead).
+- Supabase Auth is used for login and password reset (including a
+  password-reset request throttle, `20260916230000`).
 
-"src/"
+## Automation
 
-Main source code folder for the React application.
+8 Edge Functions in `supabase/functions/`:
 
-"src/assets/"
+- `create-candidate-portal-account`
+- `dispatch-exit-document-jobs`
+- `manage-pod-membership`
+- `mark-candidate-in-probation`
+- `process-exit-document`
+- `process-offer-letter`
+- `request-password-reset`
+- `send-welcome-mail`
 
-Stores images, icons, and static frontend assets.
+There is also an `automation_jobs` table (`20260903`) and offer-letter /
+exit-document fallback dispatchers (`20260916200800`–`20260916201000`,
+`20260916227000`, `20260916228000`).
+Where automation is needed is documented in `docs/automation-points.md`.
+The end-to-end offer-letter PDF → email flow was not verified end to end in
+this pass — see "Not verified" below.
 
-"src/components/"
+## File storage
 
-Stores reusable UI components such as cards, buttons, status badges, tables, headers, and shared layouts.
+- Signed-offer files use Supabase Storage with storage policies
+  (`20260829`, `20260830`, `20260916195000`).
+- `.env.example` also carries `CERTIFICATE_VERIFICATION_URL_TEMPLATE`,
+  pointing at the separate certificate-verification portal — that portal is
+  not this app.
 
-"src/data/"
+## Setup
 
-Stores dummy data files used for frontend workflow testing before Supabase integration.
+```bash
+npm install
+cp .env.example .env   # then fill in real values; never commit .env
+npm run dev            # Vite, usually http://localhost:5173/
+npm run build
+npm run lint
+```
 
-Expected dummy data files may include:
+Environment variables (see `.env.example`):
 
-dummyUsers.js
-dummyRoles.js
-dummyDepartments.js
-dummyTeams.js
-dummyProjects.js
-dummyCandidates.js
-dummyProbationAttempts.js
-dummyOffers.js
-dummyMidRegistry.js
-dummyActiveInterns.js
-dummySignedOffers.js
-dummyActivityLogs.js
-dummyNotifications.js
+```text
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+CERTIFICATE_VERIFICATION_URL_TEMPLATE=https://certificateverificationportaljcf.netlify.app/?id={certificateId}
+```
 
-"src/pages/"
+Do not commit real Supabase keys to GitHub. Keep real keys only in local
+`.env` (already in `.gitignore`).
 
-Stores page-level React components for the main screens of the HR Lifecycle Module.
+## Deployment
 
-"src/services/"
+No production deployment URL is recorded in this repo. `vercel.json`
+contains only an SPA rewrite (all routes → `/index.html`); it names no
+project, domain or URL. Do not add a live URL here until one has been
+verified to load to the protected login boundary.
 
-Stores service files such as Supabase client configuration and future API/service helpers.
+## Documentation files
 
-"src/utils/"
+| File | Contents |
+|---|---|
+| `docs/workflow.md` | Complete lifecycle workflow |
+| `docs/status-values.md` | Candidate, probation, offer, intern, signed-offer and activity statuses |
+| `docs/table-plan.md` | Planned HR module tables and fields |
+| `docs/dummy-data-plan.md` | Test-case tables only (plan, not code — see Data section) |
+| `docs/page-data-mapping.md` | Page-to-data mapping |
+| `docs/automation-points.md` | Where automation is required in the workflow |
+| `docs/integration-notes.md` | Connection to the company-wide Supabase master database |
 
-Stores utility functions such as MID generation, status rules, date helpers, validation helpers, and workflow helpers.
+## Important business rules
 
----
-
-Planned Pages
-
-The following pages are planned for the HR Lifecycle V1 prototype:
-
-CandidateProbationForm.jsx
-HRLogin.jsx
-HRDashboard.jsx
-ProbationReview.jsx
-OfferApproval.jsx
-ActiveInterns.jsx
-SignedOfferUpload.jsx
-SignedOfferVerification.jsx
-ActivityLog.jsx
-
----
-
-Page Purpose
-
-Page| Purpose
-CandidateProbationForm| Public form for candidates to submit probation details
-HRLogin| Login screen for HR users
-HRDashboard| Overview of candidates, probation, offers, active interns, and signed offers
-ProbationReview| HR page to approve, reject, or extend probation
-OfferApproval| HR page to approve offer process and trigger MID generation
-ActiveInterns| List of interns who became active after offer email was sent
-SignedOfferUpload| Candidate-facing signed offer submission page
-SignedOfferVerification| HR page to verify or reject signed offer
-ActivityLog| Timeline of important actions and status changes
-
----
-
-Documentation Files
-
-"workflow.md"
-
-Defines the complete HR lifecycle workflow from candidate probation form submission to signed offer verification.
-
-"status-values.md"
-
-Defines all important statuses used across the module, including candidate status, probation status, offer status, active intern status, signed offer status, email/phone match status, and activity log event types.
-
-"table-plan.md"
-
-Defines the planned HR module tables, fields, and their purpose for future Supabase integration.
-
-"dummy-data-plan.md"
-
-Defines dummy records and test cases required to test the HR lifecycle workflow before database integration.
-
-"automation-points.md"
-
-Defines where automation is required in the workflow, including probation start email, probation review reminder, MID generation, offer PDF generation, offer email, active intern creation, signed offer tracking, and activity log creation.
-
-"integration-notes.md"
-
-Defines how the HR Lifecycle module connects with the company-wide Supabase master database, official repository, master users, roles, teams, departments, projects, file storage, and automation tools.
-
----
-
-Important Business Rules
-
-- Candidate probation form is public in V1.
-- HR login is required for review and approval actions.
+- Candidate probation form is public; HR login is required for review and
+  approval actions.
 - Default probation duration is 7 days.
 - Probation can be approved, rejected, or extended.
 - Rejected candidates can be reconsidered through a new probation attempt.
@@ -267,223 +239,67 @@ Important Business Rules
 - MID is generated only after HR approves the offer process.
 - Candidate becomes active after the offer email is sent.
 - Signed offer verification does not block active intern status.
-- Signed offer status matters later for certificate/LOR eligibility.
-- Email or phone mismatch during signed offer submission should show a warning.
-- Email or phone mismatch should not block the active intern flow.
+- Signed offer status matters later for certificate / LOR eligibility.
+- Email or phone mismatch during signed offer submission should show a
+  warning, but should not block the active intern flow.
 - Activity logs should be created for important workflow actions.
 
----
+## MID generation rule
 
-MID Generation Rule
+Final MID format: `ROLE_CODE / NAME_CODE / SERIAL`
 
-Final MID format:
+Examples: `AU/AS/001`, `AU/AS/002`, `HR/KA/001`
 
-ROLE_CODE / NAME_CODE / SERIAL
-
-Examples:
-
-AU/AS/001
-AU/AS/002
-HR/KA/001
-
-MID Logic
-
-- "ROLE_CODE" comes from the selected role.
-- "NAME_CODE" comes from the candidate name.
-- If the candidate has first and last name, use initials.
-- If the candidate has a single name, use the first two letters.
-- Serial number increases only for the same "role_code + name_code" combination.
+- `ROLE_CODE` comes from the selected role.
+- `NAME_CODE` comes from the candidate name: initials for first + last name,
+  first two letters for a single name.
+- Serial number increases only for the same `role_code + name_code`
+  combination.
 - MID should not be generated before HR offer approval.
 - MID history should be stored in a separate MID registry table.
 
----
+## Master database dependency
 
-Master Database Dependency
+The module is designed to depend on common / master tables from the
+company-wide Supabase database (users / profiles, roles, permissions,
+departments, teams, projects, resources / media). The HR module should avoid
+creating permanent duplicate versions of master users, roles, departments,
+teams, and projects. The schema itself is defined by the migrations in
+`supabase/migrations/` — see `supabase/schema.sql` for the consolidated view.
 
-The HR Lifecycle module is designed to depend on common/master tables from the company-wide Supabase database.
+## Candidate source handling
 
-Expected master tables:
+Possible values: `candidate_form` (public probation form), `hr_manual`
+(HR created the candidate), `stage0_import` (Assignment / Stage 0 module).
+This keeps the module ready for integration with the Assignment module.
 
-users / profiles
-roles
-permissions
-departments
-teams
-projects
-resources / media
+## Signed offer handling
 
-The HR module should avoid creating permanent duplicate versions of master users, roles, departments, teams, and projects.
-
----
-
-Planned HR Module Tables
-
-The following HR-specific tables are planned for Supabase integration:
-
-hr_candidates
-hr_probation_attempts
-hr_offer_letters
-hr_mid_registry
-hr_active_interns
-hr_signed_offers
-hr_activity_logs
-hr_notifications
-
-These tables use the "hr_" prefix to avoid conflict with shared master tables.
-
----
-
-Candidate Source Handling
-
-The HR module supports multiple candidate entry sources.
-
-Possible values:
-
-candidate_form
-hr_manual
-stage0_import
-
-Source| Meaning
-candidate_form| Candidate submitted the public probation form
-hr_manual| HR created the candidate manually
-stage0_import| Candidate came from Assignment / Stage 0 module
-
-This keeps the module ready for future integration with the Assignment module.
-
----
-
-Signed Offer Handling
-
-Signed offer is treated as a separate process from offer letter generation and active intern status.
-
-Important rules:
+Signed offer is a separate process from offer letter generation and active
+intern status.
 
 - Signed offer does not block active intern status.
-- Candidate can submit signed offer after offer email is sent.
-- Candidate may submit signed offer using a different email or phone.
-- Email/phone mismatch should create a warning.
-- HR can verify or reject signed offer manually.
-- If rejected, candidate can be asked to resubmit.
-- Signed offer status matters later for certificate/LOR eligibility.
+- Candidate can submit a signed offer after the offer email is sent.
+- Candidate may submit using a different email or phone; a mismatch creates
+  a warning.
+- HR can verify or reject a signed offer manually; if rejected, the candidate
+  can be asked to resubmit.
+- Signed offer status matters later for certificate / LOR eligibility.
 
----
+## Team
 
-File Storage Plan
+- **Arjun** — HR workflow logic, status values, table and field planning, MID
+  logic, automation planning, integration notes, documentation.
+- **Ananya** — React + Vite setup, GitHub setup, folder structure, page
+  structure, basic frontend screens, Supabase client setup, UI testing
+  support.
+- Both members review and test the workflow together.
 
-For V1, offer letter PDFs and signed offer files can be stored in Google Drive.
+## Not verified in this pass
 
-Supabase stores:
-
-- Offer letter PDF link
-- Signed offer file link
-- File status
-- Submission status
-- Verification status
-
-Future storage can be shifted to Supabase Storage if required.
-
----
-
-Automation Plan
-
-Since Django backend is not being used in V1, automation can be handled using:
-
-- Google Apps Script
-- n8n
-- Supabase Edge Functions
-- Make.com
-
-Recommended V1 automation flow:
-
-Supabase stores candidate and offer data
-↓
-Automation tool reads data
-↓
-Google Docs template generates offer letter
-↓
-PDF is stored in Google Drive
-↓
-Email is sent through Gmail
-↓
-Supabase is updated with PDF link and email status
-
----
-
-Setup Instructions
-
-Install dependencies
-
-npm install
-
-Run development server
-
-npm run dev
-
-Open local app
-
-Vite usually runs on:
-
-http://localhost:5173/
-
----
-
-Environment Variables
-
-When Supabase is connected, create a ".env" file.
-
-Example:
-
-VITE_SUPABASE_URL=
-VITE_SUPABASE_ANON_KEY=
-
-Important:
-
-- Do not commit real Supabase keys to GitHub.
-- Keep real keys only in local ".env".
-- Add ".env" to ".gitignore".
-
----
-
-Team Work Division
-
-Arjun
-
-- HR workflow logic
-- Status values
-- Table and field planning
-- MID logic
-- Dummy data cases
-- Automation planning
-- Integration notes
-- Documentation
-
-Ananya
-
-- React + Vite setup
-- GitHub setup
-- Folder structure
-- Page structure
-- Basic frontend screens
-- Dummy data connection
-- Supabase client setup
-- UI testing support
-
-Both members review and test the workflow together.
-
----
-
-Future Scope
-
-After the V1 workflow is stable, the module can be extended with:
-
-- Supabase Auth
-- Supabase Row Level Security
-- Team Lead dashboard
-- Candidate dashboard
-- Leave tracking
-- Performance tracking
-- Extension requests
-- Certificate/LOR eligibility
-- Full PDF/email automation
-- Integration with Assignment / Stage 0 module
-- Integration with Project Tracking module
+- End-to-end PDF / email automation (Edge Functions and automation jobs
+  exist, but the full offer-letter PDF → email flow was not verified end to
+  end).
+- Awards — no page or service for awards was found in this pass.
+- A full per-table RLS audit (see the Data section for what was verified).
+- No test suite or CI exists to run (see Tech stack).
