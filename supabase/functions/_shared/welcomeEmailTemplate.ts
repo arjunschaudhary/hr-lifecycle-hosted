@@ -83,7 +83,7 @@ export function buildWelcomeEmailTemplate(
   const text = [
     `Hello ${fullName},`,
     "",
-    "Welcome to JCF. We are pleased to have you join our internship program.",
+    "Welcome to Demo Care. We are pleased to have you join our internship program.",
     "",
     `Applied role: ${appliedRole}`,
     `Joining date: ${joiningDate}`,
@@ -102,7 +102,7 @@ export function buildWelcomeEmailTemplate(
     '<html lang="en">',
     "<body>",
     `<p>Hello ${escapeHtml(fullName)},</p>`,
-    "<p>Welcome to JCF. We are pleased to have you join our internship program.</p>",
+    "<p>Welcome to Demo Care. We are pleased to have you join our internship program.</p>",
     "<ul>",
     `<li><strong>Applied role:</strong> ${escapeHtml(appliedRole)}</li>`,
     `<li><strong>Joining date:</strong> ${escapeHtml(joiningDate)}</li>`,
@@ -117,7 +117,7 @@ export function buildWelcomeEmailTemplate(
   ].join("\n");
 
   return {
-    subject: "Welcome to JCF - Internship Onboarding",
+    subject: "Welcome to Demo Care - Internship Onboarding",
     text,
     html,
   };

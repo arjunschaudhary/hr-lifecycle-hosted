@@ -42,7 +42,7 @@ export function buildCandidatePortalInvitationEmailTemplate(
   const text = [
     `Hello ${candidateName},`,
     "",
-    "Your JCF candidate portal account is ready to be activated.",
+    "Your Demo Care candidate portal account is ready to be activated.",
     "",
     "Use the secure link below to create your password and activate portal access:",
     invitationLink,
@@ -62,7 +62,7 @@ export function buildCandidatePortalInvitationEmailTemplate(
     '<html lang="en">',
     "<body>",
     `<p>Hello ${escapedName},</p>`,
-    "<p>Your JCF candidate portal account is ready to be activated.</p>",
+    "<p>Your Demo Care candidate portal account is ready to be activated.</p>",
     "<p>Use the secure button below to create your password and activate portal access.</p>",
     `<p><a href="${escapedInvitationLink}">Continue to account setup</a></p>`,
     "<p><strong>For your security, do not share this link with anyone.</strong></p>",
@@ -73,7 +73,7 @@ export function buildCandidatePortalInvitationEmailTemplate(
   ].join("\n");
 
   return {
-    subject: "Activate your JCF candidate portal account",
+    subject: "Activate your Demo Care candidate portal account",
     text,
     html,
   };
