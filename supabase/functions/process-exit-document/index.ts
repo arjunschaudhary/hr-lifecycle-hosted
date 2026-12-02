@@ -1349,7 +1349,7 @@ Deno.serve(
             candidate.email,
             {
               subject:
-                `${name} – Jarurat Care Foundation`,
+                `${name} – Demo Care`,
 
               text:
                 `Dear ${candidate.full_name},\n\nYour ${name} is attached.`,

@@ -2,7 +2,7 @@ HR Lifecycle V1 Integration Notes
 
 Purpose
 
-This document explains how the HR Lifecycle Module V1 will connect with the company-wide master Supabase database and the official JCF repository in later stages.
+This document explains how the HR Lifecycle Module V1 will connect with the company-wide master Supabase database and the official Demo Care repository in later stages.
 
 For the first phase, the HR Lifecycle Module will be developed independently using React, dummy data, and a Supabase-ready structure. Once the master database and official repo structure are finalized, the module can be integrated without major rework.
 
@@ -17,7 +17,7 @@ The HR Lifecycle Module V1 will use:
 - Dummy data during initial development
 - Google Drive for offer letter PDF and signed offer storage in V1
 - Apps Script / n8n / Supabase Edge Functions later for automation
-- Official JCF repository integration later
+- Official Demo Care repository integration later
 
 Django backend is not part of V1.
 
@@ -167,11 +167,11 @@ This repo should contain:
 
 Future Official Repo Integration
 
-Later, once the official JCF/company repository structure is finalized, the HR Lifecycle Module can be moved into the official repo as a separate folder/module.
+Later, once the official Demo Care/company repository structure is finalized, the HR Lifecycle Module can be moved into the official repo as a separate folder/module.
 
 Possible final structure:
 
-jcf-platform/
+demo-care-platform/
 ├── master-database/
 ├── assignment-module/
 ├── hr-lifecycle/
@@ -426,7 +426,7 @@ Key alignment points:
 - React screens should be built first.
 - Supabase connection should come after workflow and table plan are stable.
 - PDF/email automation can be added after core workflow is working.
-- Official JCF repo integration can happen after the module structure is clean.
+- Official Demo Care repo integration can happen after the module structure is clean.
 
 ---
 
@@ -448,6 +448,6 @@ Master database integration
 ↓
 PDF/email automation
 ↓
-Official JCF repo merge
+Official Demo Care repo merge
 
 This approach allows work to start immediately without waiting for the full master database to be completed.

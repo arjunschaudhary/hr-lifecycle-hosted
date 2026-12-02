@@ -202,7 +202,7 @@ export function buildOfferLetterTemplate(
     "Please review the attached PDF and retain it for your records.",
     "",
     "Regards,",
-    "JCF HR Team",
+    "Demo Care HR Team",
   ].join("\n");
   const html = [
     `<p>Dear ${escapeHtml(fullName)},</p>`,
@@ -210,7 +210,7 @@ export function buildOfferLetterTemplate(
     `<p>Offer Letter Number: <strong>${escapeHtml(offerLetterNumber)}</strong><br>`,
     `MID: <strong>${escapeHtml(mid)}</strong></p>`,
     "<p>Please review the attached PDF and retain it for your records.</p>",
-    "<p>Regards,<br>JCF HR Team</p>",
+    "<p>Regards,<br>Demo Care HR Team</p>",
   ].join("");
 
   return {

@@ -36,7 +36,7 @@ export function buildPasswordResetEmailTemplate(
   const text = [
     "Hello,",
     "",
-    "A password reset was requested for your JCF HR Psyconnect account.",
+    "A password reset was requested for your Demo Care HR Psyconnect account.",
     "",
     "Use the secure link below to reset your password:",
     resetLink,
@@ -46,24 +46,24 @@ export function buildPasswordResetEmailTemplate(
     "If you did not request this password reset, you can safely ignore this email.",
     "",
     "Regards,",
-    "JCF HR Psyconnect Team",
+    "Demo Care HR Psyconnect Team",
   ].join("\n");
   const html = [
     "<!doctype html>",
     '<html lang="en">',
     "<body>",
     "<p>Hello,</p>",
-    "<p>A password reset was requested for your JCF HR Psyconnect account.</p>",
+    "<p>A password reset was requested for your Demo Care HR Psyconnect account.</p>",
     '<p><a href="' + escapedResetLink + '">Reset Password</a></p>',
     "<p>This link expires and may become invalid after it is used.</p>",
     "<p>If you did not request this password reset, you can safely ignore this email.</p>",
-    "<p>Regards,<br>JCF HR Psyconnect Team</p>",
+    "<p>Regards,<br>Demo Care HR Psyconnect Team</p>",
     "</body>",
     "</html>",
   ].join("\n");
 
   return {
-    subject: "Reset your JCF HR Psyconnect password",
+    subject: "Reset your Demo Care HR Psyconnect password",
     text,
     html,
   };
